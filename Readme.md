@@ -1,4 +1,4 @@
-# Diagnosis-Aware Multimodal Chest X-ray Report Generation: Effect of Filter Granularity on Clinical Factuality and Cross-Country Evaluation
+
 
 Code for a Final Year Design Project (Department of CSE, Daffodil International University).
 
