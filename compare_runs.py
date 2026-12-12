@@ -41,6 +41,12 @@ RUNS = {
     "phrase224_s2": ("uncalibrated", "phrase"),
     "uncal224_s2": ("uncalibrated", "filtered"),
     "calibrated_filtered": ("calibrated", "filtered"),
+    # re-runs with the corrected prompts (320 px padded classifier input)
+    "v2_sent_s1": ("uncalibrated", "filtered"),
+    "v2_phrase_s1": ("uncalibrated", "phrase"),
+    "v2_sent_s2": ("uncalibrated", "filtered"),
+    "v2_phrase_s2": ("uncalibrated", "phrase"),
+    "v2_unfilt_s1": ("uncalibrated", "unfiltered"),
 }
 
 # findings the rule-based extractor cannot detect at all, measured on the
@@ -221,7 +227,15 @@ def main():
 
     comparisons = {}
     for a, b in [("oracle224", "none224"), ("oracle224", "uncal224"), ("oracle224", "main224"),
-                 ("uncal224", "none224"), ("main224", "none224"), ("main224", "uncal224")]:
+                 ("uncal224", "none224"), ("main224", "none224"), ("main224", "uncal224"),
+                 ("phrase224", "uncal224"), ("v2_phrase_s1", "v2_sent_s1"),
+                 ("v2_sent_s1", "uncal224"), ("v2_phrase_s1", "phrase224"),
+                 # positive control and prompt effect with the corrected prompts
+                 ("oracle_phrase", "v2_phrase_s1"), ("oracle224", "v2_sent_s1"),
+                 ("v2_phrase_s1", "none_phrase"), ("v2_sent_s1", "none224"),
+                 ("v2_phrase_s2", "none_phrase"), ("oracle_phrase", "v2_phrase_s2"),
+                 ("v2_sent_s2", "none224"), ("v2_sent_s2", "v2_sent_s1"), ("v2_phrase_s2", "v2_phrase_s1"),
+                 ("v2_unfilt_s1", "unfilt224")]:
         if a in raws and b in raws:
             got = paired(raws[a], raws[b], rng, a, b)
             if got is not None:
