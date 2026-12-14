@@ -37,7 +37,7 @@ from clinical_eval import extract_findings, LABELS
 from gen_data import MAX_FINDINGS
 
 CLS_CKPT = "checkpoints_320/best.pt"
-GEN_TAG = "phrase224"
+GEN_TAG = "v2_phrase_s1"
 THRESHOLDS = "prompt_thresholds.json"
 MANIFEST = "external/in_cxr/manifest.csv"
 IMG_SIZE = 320

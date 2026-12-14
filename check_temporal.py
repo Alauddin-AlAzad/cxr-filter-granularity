@@ -15,7 +15,7 @@ from collections import Counter
 
 TAGS = ["uncal224", "none224", "oracle224", "main224",
         "phrase224", "oracle_phrase", "none_phrase", "cal_phrase",
-        "phrase224_s2", "uncal224_s2", "unfilt224"]
+        "phrase224_s2", "uncal224_s2", "unfilt224", "v2_sent_s1", "v2_phrase_s1", "v2_sent_s2", "v2_phrase_s2", "v2_unfilt_s1"]
 
 TEMPORAL = [
     "compared to", "comparison", "in comparison", "previous", "prior", "earlier",
@@ -49,7 +49,7 @@ def main():
               % (tag, len(data), 100 * hits / len(data), total / len(data)))
         detail[tag] = words
 
-    for tag in ["phrase224", "unfilt224"]:
+    for tag in ["phrase224", "unfilt224", "v2_sent_s1", "v2_phrase_s1", "v2_sent_s2", "v2_phrase_s2", "v2_unfilt_s1"]:
         if tag in detail and sum(detail[tag].values()):
             print("\n%s, most common:" % tag)
             print("   " + ", ".join("%s (%d)" % (w.strip(), c)
