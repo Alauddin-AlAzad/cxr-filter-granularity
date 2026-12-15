@@ -62,7 +62,7 @@ def load_thresholds():
     out = {}
     for c in DISEASES:
         t = th.get(c, 0.5)
-        out[c] = float(t) if isinstance(t, (int, float)) and 0 < t <= 1 else 0.5
+        out[c] = float(t) if isinstance(t, (int, float)) and 0 < t <= 1 else 1.01
     return out
 
 

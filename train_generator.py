@@ -301,7 +301,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompts", default="calibrated",
                     choices=["calibrated", "uncalibrated", "oracle", "none"])
-    ap.add_argument("--reports", choices=["filtered", "unfiltered", "phrase"], default="filtered")
+    ap.add_argument("--reports", choices=["filtered", "unfiltered", "phrase", "sentmatched"], default="filtered")
     ap.add_argument("--epochs", type=int, default=EPOCHS)
     ap.add_argument("--batch", type=int, default=BATCH_SIZE)
     ap.add_argument("--beam", type=int, default=BEAM)

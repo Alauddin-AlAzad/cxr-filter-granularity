@@ -104,7 +104,7 @@ def find_text_column(df):
 
 PAIR_FILES = {"filtered": "image_report_pairs.csv",
               "unfiltered": "image_report_pairs_raw.csv",
-              "phrase": "image_report_pairs_phrase.csv"}
+              "phrase": "image_report_pairs_phrase.csv", "sentmatched": "image_report_pairs_sentmatched.csv"}
 
 
 def load_pairs(data_dir=".", reports="filtered"):
